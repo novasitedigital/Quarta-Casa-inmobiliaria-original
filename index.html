@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quarta Casa · Consultoría Inmobiliaria</title>
+<meta name="description" content="Quarta Casa: venta, renta y administración de inmuebles en Ciudad de México, Estado de México y Querétaro. Asesoría personalizada con más de 10 años de experiencia.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2246;--navy-2:#13305E;--gold:#9C7A3C;--gold-l:#C9A86A;
+  --bg:#FFFFFF;--tint:#F3F6FB;--card:#FFFFFF;--ink:#14213A;--muted:#6A7284;--line:#E3E8F0;
+  --serif:'Plus Jakarta Sans',system-ui,sans-serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.pill{display:inline-flex;align-items:center;gap:.55rem;border-radius:999px;padding:.85rem 1.5rem;font-size:.9rem;font-weight:500;transition:.25s;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.pill svg{width:16px;height:16px}
+.p-navy{background:var(--navy);color:#fff}.p-navy:hover{background:var(--navy-2)}
+.p-gold{background:var(--gold-l);color:var(--navy)}.p-gold:hover{background:#d8bb83}
+.p-ghost{border-color:rgba(255,255,255,.45);color:#fff}.p-ghost:hover{background:rgba(255,255,255,.12)}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--line);color:var(--gold);border-radius:999px;padding:.35rem .9rem;font-size:.75rem;font-weight:500;letter-spacing:.04em}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1.12;letter-spacing:-.01em;color:var(--navy);margin:.8rem 0 .6rem}
+.h2 em{color:var(--navy);font-style:normal;font-weight:700}
+.sub{color:var(--muted);max-width:540px}
+section{padding:90px 0}
+
+/* NAV */
+header{position:fixed;top:0;left:0;right:0;z-index:40;background:transparent;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+header.sh{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-color:var(--line)}
+.lg-c{display:none}header.sh .lg-c{display:block}header.sh .lg-w{display:none}
+header:not(.sh) .menu a{color:rgba(255,255,255,.8)}header:not(.sh) .menu a:hover,header:not(.sh) .menu a.on{color:#fff}
+header:not(.sh) .nav .pill{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+header:not(.sh) .burger{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}header:not(.sh) .burger svg{stroke:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:82px;gap:1rem}
+.nav img{height:64px;width:auto}
+.menu{display:flex;gap:2.2rem;list-style:none;font-size:.93rem}
+.menu a{color:var(--muted);transition:.2s}.menu a:hover,.menu a.on{color:var(--navy)}
+.menu a.on{font-weight:500}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center}
+.burger svg{width:20px;height:20px;stroke:var(--navy)}
+.mnav{display:none;flex-direction:column;gap:.2rem;padding:0 24px 18px;background:#fff}
+.mnav a{padding:.8rem 0;border-bottom:1px solid var(--line);color:var(--navy)}
+.mnav.open{display:flex}
+
+/* HERO */
+.hero{padding:0}
+.hero-box{position:relative;overflow:hidden;min-height:max(640px,88vh);display:flex;align-items:center;color:#fff;background:var(--navy) url('https://images.unsplash.com/photo-1757362141189-8d2f7af341b0?auto=format&fit=crop&w=2000&q=75') center/cover}
+.hero-box::before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,22,46,.85) 0%,rgba(8,22,46,.55) 45%,rgba(8,22,46,.1) 100%),linear-gradient(180deg,rgba(8,22,46,.55) 0%,transparent 25%)}
+.hero-in{position:relative;padding:150px 24px 140px;width:100%}
+.hero-in>*{max-width:640px}
+.hero .tag{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-l)}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.5rem,5.2vw,4.3rem);line-height:1.05;letter-spacing:-.015em;margin:1rem 0 1.2rem}
+.hero h1 em{color:#fff;font-style:normal;font-weight:700}
+.hero p{color:rgba(255,255,255,.82);font-weight:300;font-size:1.06rem;max-width:500px}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.badge{position:absolute;right:max(24px,calc((100vw - 1240px)/2 + 24px));bottom:110px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:1.1rem 1.3rem;max-width:250px}
+.badge b{display:block;font-size:1.05rem;font-weight:500;line-height:1.3}
+.badge small{color:rgba(255,255,255,.75);font-size:.8rem;line-height:1.4;display:block;margin-top:.2rem}
+.badge .code{display:inline-block;margin-top:.6rem;font-size:.72rem;letter-spacing:.1em;color:var(--gold-l)}
+
+/* SEARCH */
+.search{position:relative;z-index:2;margin:-62px auto 0;max-width:1000px;background:#fff;border-radius:22px;box-shadow:0 24px 50px -18px rgba(11,34,70,.28);display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center;padding:12px 12px 12px 8px;gap:4px}
+.sf{display:flex;align-items:center;gap:.8rem;padding:.6rem 1.1rem;border-right:1px solid var(--line)}
+.sf:nth-child(3){border-right:0}
+.sf i{width:38px;height:38px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex-shrink:0}
+.sf i svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.7}
+.sf label{display:block;font-size:.72rem;color:var(--muted)}
+.sf select{border:0;outline:0;background:transparent;font-weight:500;color:var(--navy);width:100%;cursor:pointer;padding:0;font-size:.95rem}
+.search button{height:56px;padding:0 1.8rem}
+
+/* VENTAJAS */
+.vent{padding:70px 0 20px}
+.vent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.v{text-align:center;padding:1rem}
+.v i{width:60px;height:60px;border-radius:50%;background:var(--tint);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 1rem}
+.v i svg{width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:1.5}
+.v b{display:block;color:var(--navy);font-weight:500}
+.v span{font-size:.86rem;color:var(--muted)}
+
+/* PROPIEDADES */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border-radius:var(--r);padding:10px;border:1px solid var(--line);transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 40px -22px rgba(11,34,70,.35)}
+.ci{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#E3E8F0}
+.ci img{width:100%;height:100%;object-fit:cover;transition:1s}
+.card:hover .ci img{transform:scale(1.05)}
+.ci .t{position:absolute;top:12px;left:12px;background:var(--navy);color:#fff;border-radius:999px;font-size:.72rem;padding:.3rem .8rem}
+.ci .t.r{background:var(--gold-l);color:var(--navy)}
+.cb{padding:1rem .6rem .5rem}
+.cb h3{font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--navy);line-height:1.15}
+.zona{font-size:.84rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;margin:.2rem 0 .8rem}
+.zona svg{width:13px;height:13px;stroke:var(--gold);fill:none;stroke-width:2}
+.ft{display:flex;gap:1rem;font-size:.82rem;color:var(--muted);padding:.8rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ft span{display:flex;align-items:center;gap:.35rem}
+.ft svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.cf{display:flex;justify-content:space-between;align-items:center;padding-top:.9rem}
+.price{font-weight:600;color:var(--navy);font-size:1.1rem}
+.price small{font-weight:400;color:var(--muted);font-size:.78rem}
+.arrow{width:42px;height:42px;border-radius:50%;background:var(--navy);display:grid;place-items:center;transition:.25s}
+.arrow:hover{background:var(--gold)}
+.arrow svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+
+/* SERVICIOS */
+.serv{background:var(--tint);border-radius:30px;margin:0 16px;padding:80px 0}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:2.4rem}
+.s{border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;background:#fff;transition:.3s}
+.s:hover{background:var(--navy);color:#fff}
+.s:hover h3{color:#fff}.s:hover p{color:rgba(255,255,255,.72)}
+.s:hover i{background:rgba(255,255,255,.1)}
+.s i{width:52px;height:52px;border-radius:14px;background:var(--tint);display:grid;place-items:center;margin-bottom:1.2rem;transition:.3s}
+.s i svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.s h3{font-family:var(--serif);font-size:1.2rem;font-weight:500;color:var(--navy);margin-bottom:.4rem;transition:.3s}
+.s p{font-size:.92rem;color:var(--muted);transition:.3s}
+.s.cta{background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.s.cta h3{color:#fff}.s.cta p{color:rgba(255,255,255,.72);margin-bottom:1.2rem}
+
+/* NOSOTROS */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:5/6;background:var(--navy)}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.about-img .exp{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:18px;padding:1rem 1.3rem;display:flex;gap:.9rem;align-items:center}
+.exp b{font-family:var(--serif);font-weight:700;font-size:2rem;color:var(--navy);line-height:1}
+.exp span{font-size:.82rem;color:var(--muted);line-height:1.3}
+.about p{color:var(--muted);margin-bottom:1rem}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.6rem 0 2rem}
+.vals div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75rem 1rem;font-size:.9rem;display:flex;align-items:center;gap:.6rem}
+.vals svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0}
+
+/* EQUIPO */
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:2.4rem}
+.m{background:#fff;border-radius:var(--r);padding:10px;border:1px solid var(--line)}
+.m .ph{border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#E3E8F0}
+.m .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.m b{display:block;font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--navy);margin:.9rem .5rem 0}
+.m span{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 .5rem .5rem}
+
+/* CTA */
+.cta-band{background:var(--navy);border-radius:30px;padding:60px;display:flex;justify-content:space-between;align-items:center;gap:2rem;color:#fff;position:relative;overflow:hidden}
+.cta-band::after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(201,168,106,.25)}
+.cta-band h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.8rem,3.2vw,2.4rem);line-height:1.1;max-width:560px}
+.cta-band h2 em{color:#fff;font-style:normal;font-weight:700}
+.cta-band p{color:rgba(255,255,255,.72);margin-top:.6rem}
+.cta-btns{display:flex;gap:.8rem;flex-wrap:wrap;position:relative;z-index:1}
+
+/* FOOTER */
+footer{padding:70px 0 30px;background:var(--tint);margin-top:40px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.fg img{height:70px;width:auto;margin-bottom:1rem}
+.fg p,.fg li{color:var(--muted);font-size:.92rem}
+.fg h4{color:var(--navy);font-weight:600;margin-bottom:.9rem;font-size:.95rem}
+.fg ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.fg a:hover{color:var(--navy)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:22px;font-size:.82rem;color:var(--muted)}
+.fb a{color:var(--gold)}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.22);transition:.25s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .menu,.nav .pill{display:none}
+  .burger{display:grid}
+  .badge{display:none}
+  .grid,.sg,.team{grid-template-columns:1fr 1fr}
+  .vent-grid{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr;gap:40px}
+  .about-img{max-width:480px;aspect-ratio:1/1}
+  .search{grid-template-columns:1fr 1fr;margin:-58px 16px 0;padding:10px}
+  .sf:nth-child(2){border-right:0}
+  .search button{grid-column:1/-1}
+  .cta-band{flex-direction:column;align-items:flex-start;padding:44px}
+  .fg{grid-template-columns:1fr 1fr}.fg>div:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){
+  section{padding:70px 0}
+  .wrap{padding:0 18px}
+  .nav{height:70px}.nav img{height:44px}
+  .hero-box{min-height:680px;align-items:flex-start;background-position:62% 15%;background-size:auto 115%}
+  .hero-box::before{background:linear-gradient(180deg,rgba(8,22,46,.9) 0%,rgba(8,22,46,.7) 60%,rgba(8,22,46,.5) 100%)}
+  .hero-in{padding:120px 20px 130px}
+  .search{grid-template-columns:1fr;margin:-90px 14px 0}
+  .sf{border-right:0;border-bottom:1px solid var(--line)}
+  .sf:nth-child(3){border-bottom:0}
+  .grid,.sg,.team{grid-template-columns:1fr}
+  .serv{margin:0 10px;border-radius:24px;padding:64px 0}
+  .vals{grid-template-columns:1fr}
+  .cta-band{padding:36px 26px;border-radius:24px}
+  .fg{grid-template-columns:1fr}
+}
+
+/* CATALOGO */
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:12px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:.6rem 1.1rem;font-size:.88rem;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.fsel{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.4rem .9rem;flex:1;min-width:150px}
+.fsel span{font-size:.7rem;color:var(--muted)}
+.fsel select{border:0;outline:0;background:transparent;color:var(--navy);font-weight:500;font-size:.9rem;padding:0;cursor:pointer}
+.fmeta{display:flex;justify-content:space-between;align-items:center;margin:1rem 0 1.4rem;font-size:.88rem;color:var(--muted)}
+.lnk{border:0;background:none;color:var(--gold);cursor:pointer;font-size:.88rem}
+.lnk:hover{text-decoration:underline}
+.card{cursor:pointer;display:flex;flex-direction:column}
+.card .cb{flex:1;display:flex;flex-direction:column}.card .cf{margin-top:auto}
+.ci .tp{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:var(--navy);border-radius:999px;font-size:.72rem;padding:.3rem .8rem}
+.ci .np{position:absolute;bottom:12px;right:12px;background:rgba(8,22,46,.6);color:#fff;border-radius:999px;font-size:.72rem;padding:.25rem .7rem;display:flex;gap:.3rem;align-items:center}
+.ci .np svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2}
+.ft{flex-wrap:wrap;row-gap:.4rem}
+.price.q{font-size:1rem}
+.empty{text-align:center;padding:50px 20px;border:1px dashed var(--line);border-radius:var(--r)}
+.empty b{color:var(--navy);display:block;font-size:1.1rem}.empty p{color:var(--muted);margin:.3rem 0 1.2rem}
+/* RECURSOS */
+.res{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:30px;padding:48px}
+.res-list{display:flex;flex-direction:column;gap:12px}
+.res-list div{display:flex;align-items:center;gap:.9rem;background:var(--tint);border-radius:14px;padding:.9rem 1.1rem;color:var(--navy)}
+.res-list b{font-weight:500}
+.res-list svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.6;flex-shrink:0}
+.res-list .pill{align-self:flex-start;margin-top:6px}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal[hidden]{display:none}
+.mbg{position:absolute;inset:0;background:rgba(8,22,46,.72);backdrop-filter:blur(4px)}
+.mbox{position:relative;background:#fff;border-radius:26px;width:min(1120px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1.35fr 1fr}
+.mclose{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer}
+.mclose svg{width:18px;height:18px;stroke:var(--navy);stroke-width:2;fill:none}
+.gal{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gmain{position:relative;border-radius:18px;overflow:hidden;background:#0B2246;aspect-ratio:4/3}
+.gmain img{width:100%;height:100%;object-fit:contain}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.9);display:grid;place-items:center;cursor:pointer}
+.gnav svg{width:18px;height:18px;stroke:var(--navy);stroke-width:2.2;fill:none}
+.gnav.prev{left:12px}.gnav.next{right:12px}
+.gcount{position:absolute;left:12px;bottom:12px;background:rgba(8,22,46,.65);color:#fff;font-size:.75rem;border-radius:999px;padding:.25rem .7rem}
+.gthumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.gthumbs button{flex:0 0 76px;height:58px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;opacity:.65;background:#E3E8F0}
+.gthumbs button.on{border-color:var(--gold);opacity:1}
+.gthumbs img{width:100%;height:100%;object-fit:cover}
+.mbody{padding:34px 30px 30px 18px;display:flex;flex-direction:column;gap:1rem}
+.mbody .tags{display:flex;gap:.5rem;flex-wrap:wrap}
+.mbody .tags span{font-size:.72rem;border-radius:999px;padding:.3rem .8rem;background:var(--tint);color:var(--navy)}
+.mbody .tags span.op{background:var(--navy);color:#fff}.mbody .tags span.op.r{background:var(--gold-l);color:var(--navy)}
+.mbody h3{font-size:1.5rem;line-height:1.15;color:var(--navy);font-weight:600}
+.mbody .mp{font-size:1.6rem;font-weight:700;color:var(--navy)}.mbody .mp small{font-size:.85rem;font-weight:400;color:var(--muted)}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.specs div{background:var(--tint);border-radius:12px;padding:.7rem .8rem}
+.specs b{display:block;color:var(--navy);font-size:1.05rem}.specs span{font-size:.75rem;color:var(--muted)}
+.mbody p{color:var(--muted);font-size:.95rem}
+.amen{display:flex;flex-wrap:wrap;gap:.45rem}
+.amen span{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;color:var(--ink)}
+.mact{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+.mact .pill{flex:1;justify-content:center}
+.p-wa{background:#25D366;color:#fff}.p-wa:hover{background:#1fb457}
+.p-line{border-color:var(--line);color:var(--navy)}.p-line:hover{background:var(--tint)}
+body.lock{overflow:hidden}
+@media(max-width:1000px){.res{grid-template-columns:1fr;padding:36px}.mbox{grid-template-columns:1fr}.mbody{padding:10px 22px 26px}}
+@media(max-width:640px){
+  .filters{padding:10px}.seg{width:100%}.seg button{flex:1}.fsel{min-width:calc(50% - 5px)}
+  .modal{padding:0}.mbox{border-radius:0;max-height:100vh;height:100%}
+  .gal{padding:0}.gmain{border-radius:0}.gthumbs{padding:0 12px}
+  .res{padding:28px 22px;border-radius:24px}.specs{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#inicio"><img class="lg-w" src="assets/logo-blanco.png" alt="Quarta Casa · Consultoría Inmobiliaria"><img class="lg-c" src="assets/logo.png" alt="Quarta Casa · Consultoría Inmobiliaria"></a></a>
+    <ul class="menu">
+      <li><a href="#inicio" class="on">Inicio</a></li>
+      <li><a href="#propiedades">Propiedades</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a class="pill p-navy" href="https://wa.me/525666331632?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20inmobiliaria." target="_blank" rel="noopener">Agendar una asesoría
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <button class="burger" id="burger" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mnav" id="mnav">
+    <a href="#inicio">Inicio</a><a href="#propiedades">Propiedades</a><a href="#servicios">Servicios</a><a href="#recursos">Recursos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding-bottom:0">
+  <div>
+    <div class="hero-box">
+      <div class="hero-in wrap">
+        <span class="tag">CDMX · Estado de México · Querétaro</span>
+        <h1>Tu lugar, <em>nuestro propósito.</em></h1>
+        <p>Te acompañamos a vender, rentar o administrar tu inmueble con información clara, precios bien fundamentados y seguimiento en cada etapa.</p>
+        <div class="hero-btns">
+          <a href="#servicios" class="pill p-gold">Quiero vender o rentar</a>
+          <a href="#propiedades" class="pill p-ghost">Ver propiedades</a>
+        </div>
+      </div>
+      <div class="badge">
+        <b>Profesional Inmobiliario Certificado</b>
+        <small>Certificación otorgada por la Asociación Mexicana de Profesionales Inmobiliarios (AMPI)</small>
+        <span class="code">CPIC-26-3418</span>
+      </div>
+    </div>
+
+    <div class="wrap"><form class="search" id="search">
+      <div class="sf">
+        <i><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></i>
+        <div style="flex:1"><label for="s-zona">Ubicación</label>
+        <select id="s-zona"><option value="">Todas las zonas</option></select></div>
+      </div>
+      <div class="sf">
+        <i><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i>
+        <div style="flex:1"><label for="s-tipo">Tipo de inmueble</label>
+        <select id="s-tipo"><option value="">Todos los tipos</option></select></div>
+      </div>
+      <div class="sf">
+        <i><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i>
+        <div style="flex:1"><label for="s-op">Operación</label>
+        <select id="s-op"><option value="">Comprar o rentar</option><option value="Venta">Comprar</option><option value="Renta">Rentar</option></select></div>
+      </div>
+      <button class="pill p-navy" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Buscar</button>
+    </form></div>
+  </div>
+</section>
+
+<!-- VENTAJAS -->
+<section class="vent">
+  <div class="wrap vent-grid rv">
+    <div class="v"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.2L7 22l5-3 5 3-1.2-8.8"/></svg></i><b>Certificación AMPI</b><span>Profesional Inmobiliario Certificado</span></div>
+    <div class="v"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></i><b>Más de 10 años</b><span>De experiencia en el sector</span></div>
+    <div class="v"><i><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></i><b>Transparencia</b><span>Honorarios claros desde el inicio</span></div>
+    <div class="v"><i><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><b>Atención cercana</b><span>Por teléfono, videollamada o en persona</span></div>
+  </div>
+</section>
+
+<!-- PROPIEDADES -->
+<section id="propiedades">
+  <div class="wrap">
+    <div class="head rv">
+      <div>
+        <span class="chip">Propiedades</span>
+        <h2 class="h2">Encuentra tu <em>próximo lugar</em></h2>
+        <p class="sub">Casas, departamentos y locales en venta y renta. Filtra por zona, tipo y precio.</p>
+      </div>
+    </div>
+    <div class="filters" id="filters">
+      <div class="seg" id="f-op" role="group" aria-label="Operación">
+        <button type="button" data-v="" class="on">Todas</button><button type="button" data-v="Venta">Venta</button><button type="button" data-v="Renta">Renta</button>
+      </div>
+      <label class="fsel"><span>Tipo</span><select id="f-tipo"></select></label>
+      <label class="fsel"><span>Estado</span><select id="f-estado"></select></label>
+      <label class="fsel"><span>Municipio / alcaldía</span><select id="f-mun"></select></label>
+      <label class="fsel"><span>Precio</span><select id="f-precio"></select></label>
+      <label class="fsel"><span>Ordenar</span><select id="f-orden"><option value="">Destacadas</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select></label>
+    </div>
+    <div class="fmeta"><span id="f-count"></span><button type="button" id="f-clear" class="lnk">Limpiar filtros</button></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <b>No hay propiedades con esos filtros.</b>
+      <p>Cuéntanos qué buscas y te avisamos cuando tengamos algo para ti.</p>
+      <a class="pill p-navy" id="empty-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="serv" id="servicios">
+  <div class="wrap">
+    <div class="rv">
+      <span class="chip">Servicios</span>
+      <h2 class="h2">¿Qué quieres hacer <em>con tu propiedad?</em></h2>
+      <p class="sub">Puedes contratar una asesoría puntual, contar con nuestro acompañamiento durante la operación o encargarnos la comercialización de tu inmueble.</p>
+    </div>
+    <div class="sg rv">
+      <div class="s"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i><h3>Venta de inmuebles</h3><p>Definimos el precio de salida, difundimos el anuncio, coordinamos visitas y negociamos ofertas hasta la firma de la escritura.</p></div>
+      <div class="s"><i><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l3 3M15 8l2 2"/></svg></i><h3>Renta de inmuebles</h3><p>Analizamos el mercado, promocionamos tu propiedad, revisamos el perfil de los interesados y te acompañamos en la firma y entrega.</p></div>
+      <div class="s"><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><h3>Administración</h3><p>Seguimiento de rentas, vencimientos y renovaciones. Coordinamos la comunicación con inquilinos y atendemos incidencias.</p></div>
+      <div class="s"><i><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg></i><h3>Análisis de mercado</h3><p>Comparamos tu inmueble con propiedades similares para recomendarte un rango de venta o renta.</p></div>
+      <div class="s"><i><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></i><h3>Vende por tu cuenta</h3><p>Asesorías por etapa y nuestra Guía para vendedores con listas de verificación y formatos digitales.</p></div>
+      <div class="s cta"><div><h3>¿No sabes cuál elegir?</h3><p>Cuéntanos qué quieres hacer con tu propiedad y te ayudamos a elegir el servicio adecuado.</p></div>
+        <a class="pill p-gold" style="align-self:flex-start" href="https://wa.me/525666331632?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20inmobiliaria." target="_blank" rel="noopener">Agendar una asesoría</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section id="recursos" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="res rv">
+      <div>
+        <span class="chip">Próximamente</span>
+        <h2 class="h2">Guías, cursos y <em>formatos</em></h2>
+        <p class="sub">Material práctico para vender, comprar o rentar por tu cuenta: guía para vendedores, listas de verificación y formatos de contrato.</p>
+      </div>
+      <div class="res-list">
+        <div><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><b>Guía para vendedores</b></div>
+        <div><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg><b>Cursos en línea</b></div>
+        <div><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><b>Contratos y formatos</b></div>
+        <a class="pill p-navy" href="https://wa.me/525666331632?text=Hola%2C%20me%20interesa%20saber%20cu%C3%A1ndo%20estar%C3%A1n%20disponibles%20las%20gu%C3%ADas%20y%20formatos." target="_blank" rel="noopener">Avísame cuando estén listos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="wrap about">
+    <div class="about-img rv">
+      <img src="assets/maria.jpg" alt="María Sánchez Peña, fundadora de Quarta Casa">
+      <div class="exp"><b>10+</b><span>años de experiencia<br>en el sector inmobiliario</span></div>
+    </div>
+    <div class="rv">
+      <span class="chip">Quiénes somos</span>
+      <h2 class="h2">Decisiones informadas, <em>acompañamiento real</em></h2>
+      <p>Soy María Sánchez, fundadora de Quarta Casa, asesora y corredora inmobiliaria con más de 10 años de experiencia en venta, renta y administración de inmuebles.</p>
+      <p>Nuestro trabajo inicia por entender tus necesidades. Si prefieres vender por tu cuenta, te ofrecemos asesoría personalizada, una guía práctica y formatos para cada etapa. Si prefieres delegar, te acompañamos de inicio a fin.</p>
+      <div class="vals">
+        <div><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Transparencia</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Honestidad</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Cercanía</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Confidencialidad</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Responsabilidad</div>
+        <div><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Autonomía</div>
+      </div>
+      <a href="#contacto" class="pill p-navy">Hablemos de tu propiedad</a>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:90px">
+    <div class="rv" style="text-align:center">
+      <span class="chip">Nuestro equipo</span>
+      <h2 class="h2">Profesionales que <em>te acompañan</em></h2>
+    </div>
+    <div class="team rv">
+      <div class="m"><div class="ph"><img src="assets/maria.jpg" alt="María Sánchez Peña" loading="lazy"></div><b>María Sánchez Peña</b><span>Gerente inmobiliario</span></div>
+      <div class="m"><div class="ph"><img src="assets/team-maria-luz.jpg" alt="María de la Luz Sánchez" loading="lazy"></div><b>María de la Luz Sánchez</b><span>Broker inmobiliario</span></div>
+      <div class="m"><div class="ph"><img src="assets/team-enrique.jpg" alt="Enrique Arias S." loading="lazy"></div><b>Enrique Arias S.</b><span>Broker inmobiliario</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACTO -->
+<section id="contacto" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cta-band rv">
+      <div>
+        <h2>Cuéntanos qué quieres hacer <em>con tu propiedad</em></h2>
+        <p>Atención en CDMX, Estado de México y Querétaro con cita previa.</p>
+      </div>
+      <div class="cta-btns">
+        <a class="pill p-gold" href="https://wa.me/525666331632?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20inmobiliaria." target="_blank" rel="noopener">Agendar una asesoría</a>
+        <a class="pill p-ghost" href="mailto:maria@quartacasa.mx">maria@quartacasa.mx</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <img src="assets/logo.png" alt="Quarta Casa">
+        <p style="max-width:330px">Venta, renta y administración de inmuebles en Ciudad de México, Estado de México y Querétaro.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul><li><a href="#propiedades">Propiedades</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#contacto">Contacto</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/525666331632?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20inmobiliaria." target="_blank" rel="noopener">+52 56 6633 1632</a></li>
+          <li><a href="mailto:maria@quartacasa.mx">maria@quartacasa.mx</a></li>
+          <li>CDMX, Estado de México y Querétaro</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© <span id="yr"></span> Quarta Casa® · Consultoría Inmobiliaria</span>
+      <span>Diseño web por <a href="#">NovaSite Digital</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbg" data-close></div>
+  <article class="mbox" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="mclose" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="gal">
+      <div class="gmain"><img id="g-img" alt=""><button class="gnav prev" id="g-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button class="gnav next" id="g-next" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button><span class="gcount" id="g-count"></span></div>
+      <div class="gthumbs" id="g-thumbs"></div>
+    </div>
+    <div class="mbody" id="m-body"></div>
+  </article>
+</div>
+
+<a class="wa" href="https://wa.me/525666331632?text=Hola%2C%20me%20gustar%C3%ADa%20agendar%20una%20asesor%C3%ADa%20inmobiliaria." target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>
+</a>
+
+<script src="data/propiedades.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
