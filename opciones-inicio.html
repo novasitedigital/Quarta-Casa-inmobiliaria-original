@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Opciones de imagen de inicio · Quarta Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2246;--gold:#9C7A3C;--gold-l:#C9A86A;--muted:#6A7284;--line:#E3E8F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#F3F6FB;color:var(--navy)}
+.top{max-width:1100px;margin:0 auto;padding:32px 20px 8px}
+.top h1{font-size:1.4rem;font-weight:700}.top p{color:var(--muted);margin-top:.3rem}
+.opt{max-width:1100px;margin:28px auto;padding:0 20px}
+.lbl{display:flex;align-items:center;gap:.6rem;margin-bottom:10px;font-weight:700}
+.lbl span{background:var(--navy);color:#fff;border-radius:999px;width:30px;height:30px;display:grid;place-items:center}
+.lbl small{font-weight:400;color:var(--muted)}
+.hero{position:relative;overflow:hidden;border-radius:22px;min-height:460px;display:flex;align-items:center;background:#fff center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0}
+.in{position:relative;padding:60px 48px;max-width:560px}
+.tag{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h2{font-weight:300;font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;margin:.8rem 0 1rem}
+h2 em{font-style:normal;font-weight:700}
+.in p{color:var(--muted);max-width:430px}
+.btns{display:flex;gap:.7rem;margin-top:1.6rem;flex-wrap:wrap}
+.b{border-radius:999px;padding:.8rem 1.4rem;font-size:.88rem;font-weight:500}
+.b1{background:var(--navy);color:#fff}.b2{border:1px solid var(--navy);color:var(--navy)}
+/* claro: texto azul sobre degradado blanco */
+.light::before{background:linear-gradient(95deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.85) 38%,rgba(255,255,255,0) 70%)}
+/* oscuro suave */
+.dark{color:#fff}.dark::before{background:linear-gradient(95deg,rgba(8,22,46,.78) 0%,rgba(8,22,46,.4) 50%,rgba(8,22,46,0) 100%)}
+.dark .tag{color:var(--gold-l)}.dark p{color:rgba(255,255,255,.85)}.dark .b1{background:var(--gold-l);color:var(--navy)}.dark .b2{border-color:rgba(255,255,255,.6);color:#fff}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;background:#fff;align-items:stretch}
+.split::before{display:none}
+.split .ph{background:center/cover no-repeat;border-radius:18px;margin:14px;min-height:430px}
+@media(max-width:700px){
+  .in{padding:40px 24px}.hero{min-height:520px;align-items:flex-start}
+  .light::before{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.85) 55%,rgba(255,255,255,.2) 100%)}
+  .dark::before{background:linear-gradient(180deg,rgba(8,22,46,.85) 0%,rgba(8,22,46,.55) 65%,rgba(8,22,46,.3) 100%)}
+  .split{grid-template-columns:1fr}.split .ph{min-height:260px;margin:0 12px 12px}
+}
+</style>
+</head>
+<body>
+<div class="top"><h1>Imagen de inicio: opciones más minimalistas</h1><p>Elige una letra. El texto y los botones quedan igual; solo cambia el fondo.</p></div>
+
+<div class="opt"><div class="lbl"><span>A</span> Sala blanca minimalista <small>· fondo claro, texto azul</small></div>
+<div class="hero light" style="background-image:url('https://images.unsplash.com/photo-1724582586529-62622e50c0b3?auto=format&fit=crop&w=2000&q=75')">
+<div class="in"><span class="tag">CDMX · Estado de México · Querétaro</span><h2>Tu lugar, <em>nuestro propósito.</em></h2><p>Te acompañamos a vender, rentar o administrar tu inmueble con información clara y seguimiento en cada etapa.</p><div class="btns"><span class="b b1">Quiero vender o rentar</span><span class="b b2">Ver propiedades</span></div></div></div></div>
+
+<div class="opt"><div class="lbl"><span>B</span> Fachada blanca de departamentos <small>· fondo claro, texto azul</small></div>
+<div class="hero light" style="background-image:url('https://images.unsplash.com/photo-1459767129954-1b1c1f9b9ace?auto=format&fit=crop&w=2000&q=75')">
+<div class="in"><span class="tag">CDMX · Estado de México · Querétaro</span><h2>Tu lugar, <em>nuestro propósito.</em></h2><p>Te acompañamos a vender, rentar o administrar tu inmueble con información clara y seguimiento en cada etapa.</p><div class="btns"><span class="b b1">Quiero vender o rentar</span><span class="b b2">Ver propiedades</span></div></div></div></div>
+
+<div class="opt"><div class="lbl"><span>C</span> Sala con sofá gris <small>· fondo claro, texto azul</small></div>
+<div class="hero light" style="background-image:url('https://images.unsplash.com/photo-1605774337664-7a846e9cdf17?auto=format&fit=crop&w=2000&q=75')">
+<div class="in"><span class="tag">CDMX · Estado de México · Querétaro</span><h2>Tu lugar, <em>nuestro propósito.</em></h2><p>Te acompañamos a vender, rentar o administrar tu inmueble con información clara y seguimiento en cada etapa.</p><div class="btns"><span class="b b1">Quiero vender o rentar</span><span class="b b2">Ver propiedades</span></div></div></div></div>
+
+<div class="opt"><div class="lbl"><span>D</span> Sin foto de fondo <small>· blanco, con una foto de una propiedad de María al lado</small></div>
+<div class="hero split">
+<div class="in"><span class="tag">CDMX · Estado de México · Querétaro</span><h2>Tu lugar, <em>nuestro propósito.</em></h2><p>Te acompañamos a vender, rentar o administrar tu inmueble con información clara y seguimiento en cada etapa.</p><div class="btns"><span class="b b1">Quiero vender o rentar</span><span class="b b2">Ver propiedades</span></div></div>
+<div class="ph" style="background-image:url('img/limas-5/02.jpg')"></div></div></div>
+
+<div class="opt"><div class="lbl"><span>E</span> Departamento Limas 5 (de su catálogo) <small>· fondo oscuro suave</small></div>
+<div class="hero dark" style="background-image:url('img/limas-5/01.jpg')">
+<div class="in"><span class="tag">CDMX · Estado de México · Querétaro</span><h2>Tu lugar, <em>nuestro propósito.</em></h2><p>Te acompañamos a vender, rentar o administrar tu inmueble con información clara y seguimiento en cada etapa.</p><div class="btns"><span class="b b1">Quiero vender o rentar</span><span class="b b2">Ver propiedades</span></div></div></div></div>
+<div style="height:40px"></div>
+</body>
+</html>
