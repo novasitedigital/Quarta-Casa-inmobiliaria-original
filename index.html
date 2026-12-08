@@ -55,7 +55,7 @@ header:not(.sh) .burger{background:rgba(255,255,255,.14);border-color:rgba(255,2
 
 /* HERO */
 .hero{padding:0}
-.hero-box{position:relative;overflow:hidden;min-height:max(640px,88vh);display:flex;align-items:center;color:#fff;background:var(--navy) url('https://images.unsplash.com/photo-1757362141189-8d2f7af341b0?auto=format&fit=crop&w=2000&q=75') center/cover}
+.hero-box{position:relative;overflow:hidden;min-height:max(640px,88vh);display:flex;align-items:center;color:#fff;background:var(--navy) url('https://images.unsplash.com/photo-1778166166465-c04835fb379a?auto=format&fit=crop&w=2000&q=75') center/cover}
 .hero-box::before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,22,46,.85) 0%,rgba(8,22,46,.55) 45%,rgba(8,22,46,.1) 100%),linear-gradient(180deg,rgba(8,22,46,.55) 0%,transparent 25%)}
 .hero-in{position:relative;padding:150px 24px 140px;width:100%}
 .hero-in>*{max-width:640px}
@@ -127,7 +127,8 @@ header:not(.sh) .burger{background:rgba(255,255,255,.14);border-color:rgba(255,2
 .s.cta h3{color:#fff}.s.cta p{color:rgba(255,255,255,.72);margin-bottom:1.2rem}
 
 /* NOSOTROS */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.about-h .exp{display:inline-flex;gap:.9rem;align-items:center;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
 .about-img{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:5/6;background:var(--navy)}
 .about-img img{width:100%;height:100%;object-fit:cover;object-position:top}
 .about-img .exp{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:18px;padding:1rem 1.3rem;display:flex;gap:.9rem;align-items:center}
@@ -140,11 +141,11 @@ header:not(.sh) .burger{background:rgba(255,255,255,.14);border-color:rgba(255,2
 
 /* EQUIPO */
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:2.4rem}
-.m{background:#fff;border-radius:var(--r);padding:10px;border:1px solid var(--line)}
+.m{background:#fff;border-radius:var(--r);padding:1.6rem 1.4rem;border:1px solid var(--line);border-top:3px solid var(--gold)}
 .m .ph{border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:#E3E8F0}
 .m .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
-.m b{display:block;font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--navy);margin:.9rem .5rem 0}
-.m span{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 .5rem .5rem}
+.m b{display:block;font-family:var(--serif);font-weight:500;font-size:1.15rem;color:var(--navy);margin:0 0 .3rem}
+.m span{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 
 /* CTA */
 .cta-band{background:var(--navy);border-radius:30px;padding:60px;display:flex;justify-content:space-between;align-items:center;gap:2rem;color:#fff;position:relative;overflow:hidden}
@@ -190,7 +191,7 @@ footer{padding:70px 0 30px;background:var(--tint);margin-top:40px}
   section{padding:70px 0}
   .wrap{padding:0 18px}
   .nav{height:70px}.nav img{height:44px}
-  .hero-box{min-height:680px;align-items:flex-start;background-position:62% 15%;background-size:auto 115%}
+  .hero-box{min-height:680px;align-items:flex-start;background-position:center;background-size:cover}
   .hero-box::before{background:linear-gradient(180deg,rgba(8,22,46,.9) 0%,rgba(8,22,46,.7) 60%,rgba(8,22,46,.5) 100%)}
   .hero-in{padding:120px 20px 130px}
   .search{grid-template-columns:1fr;margin:-90px 14px 0}
@@ -419,13 +420,12 @@ body.lock{overflow:hidden}
 <!-- NOSOTROS -->
 <section id="nosotros">
   <div class="wrap about">
-    <div class="about-img rv">
-      <img src="assets/maria.jpg" alt="María Sánchez Peña, fundadora de Quarta Casa">
+    <div class="about-h rv">
+      <span class="chip">Quiénes somos</span>
+      <h2 class="h2">Decisiones informadas, <em>acompañamiento real</em></h2>
       <div class="exp"><b>10+</b><span>años de experiencia<br>en el sector inmobiliario</span></div>
     </div>
     <div class="rv">
-      <span class="chip">Quiénes somos</span>
-      <h2 class="h2">Decisiones informadas, <em>acompañamiento real</em></h2>
       <p>Soy María Sánchez, fundadora de Quarta Casa, asesora y corredora inmobiliaria con más de 10 años de experiencia en venta, renta y administración de inmuebles.</p>
       <p>Nuestro trabajo inicia por entender tus necesidades. Si prefieres vender por tu cuenta, te ofrecemos asesoría personalizada, una guía práctica y formatos para cada etapa. Si prefieres delegar, te acompañamos de inicio a fin.</p>
       <div class="vals">
@@ -446,9 +446,9 @@ body.lock{overflow:hidden}
       <h2 class="h2">Profesionales que <em>te acompañan</em></h2>
     </div>
     <div class="team rv">
-      <div class="m"><div class="ph"><img src="assets/maria.jpg" alt="María Sánchez Peña" loading="lazy"></div><b>María Sánchez Peña</b><span>Gerente inmobiliario</span></div>
-      <div class="m"><div class="ph"><img src="assets/team-maria-luz.jpg" alt="María de la Luz Sánchez" loading="lazy"></div><b>María de la Luz Sánchez</b><span>Broker inmobiliario</span></div>
-      <div class="m"><div class="ph"><img src="assets/team-enrique.jpg" alt="Enrique Arias S." loading="lazy"></div><b>Enrique Arias S.</b><span>Broker inmobiliario</span></div>
+      <div class="m"><b>María Sánchez Peña</b><span>Gerente inmobiliario</span></div>
+      <div class="m"><b>María de la Luz Sánchez</b><span>Broker inmobiliario</span></div>
+      <div class="m"><b>Enrique Arias S.</b><span>Broker inmobiliario</span></div>
     </div>
   </div>
 </section>

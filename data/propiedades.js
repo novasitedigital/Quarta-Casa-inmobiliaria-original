@@ -17,7 +17,7 @@ window.PROPIEDADES = [
   {
     id: 'limas-5', op: 'Venta', tipo: 'Departamento',
     titulo: 'Departamento con terraza · Limas 5',
-    colonia: '', municipio: '', estado: 'Ciudad de México',
+    colonia: 'Del Valle', municipio: 'Benito Juárez', estado: 'Ciudad de México',
     precio: 6200000, rec: 3, banos: 2, est: 2, m2: 110, piso: '3.º',
     descripcion: 'Departamento en tercer piso con elevador y vistas exteriores. Estancia con ventanales de piso a techo que abren a la terraza, tres recámaras, dos baños completos y dos lugares de estacionamiento.',
     amenidades: ['Elevador', 'Terraza', 'Vista exterior', '2 estacionamientos'],
@@ -53,10 +53,10 @@ window.PROPIEDADES = [
   },
   {
     id: 'local-neza', op: 'Renta', tipo: 'Local comercial',
-    titulo: 'Local comercial en esquina · Valle de Bravo 68',
+    titulo: 'Edificio comercial en esquina · Valle de Bravo 68',
     colonia: 'Maravillas', municipio: 'Nezahualcóyotl', estado: 'Estado de México',
     precio: 55000, m2: 410, terreno: 280.5, banos: 5,
-    descripcion: 'Inmueble comercial en esquina con 410 m² de construcción. Salones amplios con ventanales, dos oficinas privadas, baños para damas y caballeros, bodega y cisterna.',
+    descripcion: 'Se renta el edificio completo: inmueble comercial en esquina con 410 m² de construcción. Salones amplios con ventanales, dos oficinas privadas, baños para damas y caballeros, bodega y cisterna.',
     amenidades: ['2 oficinas', 'Baños de damas (2) y caballeros (3 + mingitorio)', 'Bodega', 'Cisterna', 'Esquina'],
     fotos: 8
   }
