@@ -222,6 +222,7 @@ footer{padding:70px 0 30px;background:var(--tint);margin-top:40px}
 .ci .np svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2}
 .ft{flex-wrap:wrap;row-gap:.4rem}
 .price.q{font-size:1rem}
+.loading{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
 .empty{text-align:center;padding:50px 20px;border:1px dashed var(--line);border-radius:var(--r)}
 .empty b{color:var(--navy);display:block;font-size:1.1rem}.empty p{color:var(--muted);margin:.3rem 0 1.2rem}
 /* RECURSOS */
@@ -302,7 +303,7 @@ body.lock{overflow:hidden}
   <div>
     <div class="hero-box">
       <div class="hero-in wrap">
-        <span class="tag">CDMX · Estado de México · Querétaro</span>
+        <span class="tag" id="zonas">CDMX · Estado de México · Querétaro</span>
         <h1>Tu lugar, <em>nuestro propósito.</em></h1>
         <p>Te acompañamos a vender, rentar o administrar tu inmueble con información clara, precios bien fundamentados y seguimiento en cada etapa.</p>
         <div class="hero-btns">
@@ -512,7 +513,6 @@ body.lock{overflow:hidden}
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L.2 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.5z"/></svg>
 </a>
 
-<script src="data/propiedades.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Quarta Casa</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2246;--navy-2:#14325F;--gold:#9C7A3C;--gold-l:#C9A86A;--tint:#F3F6FB;--line:#E3E8F0;--ink:#1A2233;--muted:#6A7284;--red:#B42318;--green:#1E7A4C;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--tint);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:999px;padding:.7rem 1.25rem;font-weight:600;font-size:.9rem;border:1.5px solid transparent;cursor:pointer;transition:.15s;white-space:nowrap;text-decoration:none}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.b-navy{background:var(--navy);color:#fff}.b-navy:hover{background:var(--navy-2)}
+.b-line{border-color:var(--line);background:#fff;color:var(--navy)}.b-line:hover{border-color:var(--navy)}
+.b-red{border-color:#F2C9C4;background:#fff;color:var(--red)}.b-red:hover{background:#FEF3F2}
+.btn:disabled{opacity:.55;cursor:default}
+.sm{padding:.45rem .85rem;font-size:.82rem}
+.msg{font-size:.88rem;border-radius:12px;padding:.7rem 1rem;margin-top:1rem}
+.msg.err{background:#FEF3F2;color:var(--red)}.msg.ok{background:#ECFDF3;color:var(--green)}
+
+/* LOGIN */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lbox{background:#fff;border-radius:24px;padding:40px 34px;width:min(400px,100%);box-shadow:0 20px 50px -30px rgba(11,34,70,.35);text-align:center}
+.lbox img{height:64px;margin-bottom:1rem}
+.lbox h1{font-size:1.25rem;color:var(--navy);margin-bottom:.3rem}
+.lbox p{color:var(--muted);font-size:.9rem;margin-bottom:1.6rem}
+.lbox form{display:flex;flex-direction:column;gap:.8rem;text-align:left}
+
+/* APP */
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:1rem}
+.hd img{height:42px}
+.hd .t{font-weight:600;color:var(--navy);padding-left:1rem;border-left:1px solid var(--line)}
+.hd .sp{flex:1}
+.tabs{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;gap:1.6rem}
+.tabs button{border:0;background:none;padding:.8rem 0;font-weight:600;color:var(--muted);border-bottom:2.5px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--navy);border-color:var(--gold)}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.bar h2{font-size:1.3rem;color:var(--navy)}
+.bar small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center}
+.row.off{opacity:.65}
+.row .th{width:96px;height:72px;border-radius:10px;overflow:hidden;background:var(--tint)}
+.row .th img{width:100%;height:100%;object-fit:cover}
+.row b{display:block;color:var(--navy);font-weight:600;line-height:1.3}
+.row .meta{font-size:.84rem;color:var(--muted);margin-top:.15rem}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;border-radius:999px;padding:.15rem .6rem;margin-right:.4rem;vertical-align:middle}
+.badge.pub{background:#ECFDF3;color:var(--green)}.badge.hid{background:#F2F4F7;color:var(--muted)}
+.badge.op{background:var(--tint);color:var(--navy)}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:var(--r);padding:40px;text-align:center;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:16px}
+.card h3{color:var(--navy);font-size:1.05rem;margin-bottom:.3rem}
+.card p.h{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+
+/* FORM */
+label.f{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;font-weight:600;color:var(--navy)}
+label.f span.o{font-weight:400;color:var(--muted)}
+.in{border:1.5px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:#fff;font-size:.95rem;font-weight:400;color:var(--ink);width:100%}
+.in:focus{outline:0;border-color:var(--navy)}
+textarea.in{resize:vertical;min-height:110px}
+.hint{font-size:.78rem;color:var(--muted);font-weight:400}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.seg{display:inline-flex;background:var(--tint);border-radius:999px;padding:4px}
+.seg label{cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;padding:.55rem 1.3rem;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.seg input:checked+span{background:var(--navy);color:#fff}
+.chk{display:flex;gap:.55rem;align-items:center;font-size:.9rem;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--navy)}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* EDITOR */
+#editor{position:fixed;inset:0;z-index:50;background:var(--tint);overflow:auto}
+.ed-hd{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.ed-hd .in2{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:.8rem}
+.ed-hd h2{flex:1;font-size:1.1rem;color:var(--navy)}
+.ed{max-width:900px;margin:0 auto;padding:24px 20px 100px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.sec h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:1rem}
+.ph{position:relative;border-radius:12px;overflow:hidden;background:var(--tint);aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .cv{position:absolute;top:8px;left:8px;background:var(--navy);color:#fff;font-size:.7rem;font-weight:600;border-radius:999px;padding:.15rem .6rem}
+.ph .pa{position:absolute;inset:auto 6px 6px 6px;display:flex;justify-content:space-between}
+.ph .pa div{display:flex;gap:4px}
+.ph .pa button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.95);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ph .pa button svg{width:15px;height:15px;stroke:var(--navy);fill:none;stroke-width:2.2}
+.ph .pa button.x svg{stroke:var(--red)}
+.ph .pa button:disabled{opacity:.35}
+.drop{display:flex;flex-direction:column;align-items:center;gap:.4rem;border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;color:var(--muted);font-size:.9rem}
+.drop:hover,.drop.over{border-color:var(--navy);background:var(--tint)}
+.drop b{color:var(--navy)}
+.drop svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.prog{font-size:.88rem;color:var(--navy);margin-top:.6rem}
+.ed-ft{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:3}
+.ed-ft .in2{max-width:900px;margin:0 auto;padding:12px 20px;display:flex;gap:.6rem;justify-content:flex-end;align-items:center}
+.ed-ft .msg{margin:0;flex:1}
+
+@media(max-width:700px){
+  .hd .t{display:none}
+  .row{grid-template-columns:72px 1fr}.row .th{width:72px;height:56px}
+  .row .acts{grid-column:1/-1;justify-content:flex-start}
+  .g2,.g4{grid-template-columns:1fr 1fr}
+  .g2>.full{grid-column:1/-1}
+  .ed-ft .in2{flex-wrap:wrap}.ed-ft .msg{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login" hidden>
+  <div class="lbox">
+    <img src="assets/logo.png" alt="Quarta Casa">
+    <h1>Panel de propiedades</h1>
+    <p>Ingresa tu contraseña para administrar tu catálogo.</p>
+    <form id="lform">
+      <label class="f">Contraseña<input class="in" type="password" id="lpass" autocomplete="current-password" required></label>
+      <button class="btn b-navy" type="submit" id="lbtn">Entrar</button>
+    </form>
+    <div class="msg err" id="lerr" hidden></div>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header>
+    <div class="hd">
+      <img src="assets/logo.png" alt="Quarta Casa">
+      <span class="t">Panel</span>
+      <span class="sp"></span>
+      <a class="btn b-line sm" href="./" target="_blank" rel="noopener">Ver página</a>
+      <button class="btn b-line sm" id="logout" type="button">Salir</button>
+    </div>
+    <nav class="tabs">
+      <button type="button" class="on" data-tab="t-props">Propiedades</button>
+      <button type="button" data-tab="t-ajustes">Ajustes</button>
+    </nav>
+  </header>
+  <main>
+    <section id="t-props">
+      <div class="bar">
+        <h2>Tus propiedades <small id="pcount"></small></h2>
+        <button class="btn b-navy" type="button" id="nueva"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nueva propiedad</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <section id="t-ajustes" hidden>
+      <div class="card">
+        <h3>Zonas del inicio</h3>
+        <p class="h">El texto pequeño que aparece arriba del título en el inicio de tu página.</p>
+        <form id="zform" class="stack">
+          <input class="in" id="zonas-in" maxlength="120" required placeholder="CDMX · Estado de México · Querétaro">
+          <div><button class="btn b-navy" type="submit">Guardar</button></div>
+        </form>
+        <div class="msg" id="zmsg" hidden></div>
+      </div>
+      <div class="card">
+        <h3>Cambiar contraseña</h3>
+        <p class="h">Usa al menos 8 caracteres. Guárdala en un lugar seguro.</p>
+        <form id="pform" class="stack">
+          <div class="g2">
+            <label class="f">Nueva contraseña<input class="in" type="password" id="p1" minlength="8" autocomplete="new-password" required></label>
+            <label class="f">Repítela<input class="in" type="password" id="p2" minlength="8" autocomplete="new-password" required></label>
+          </div>
+          <div><button class="btn b-navy" type="submit">Cambiar contraseña</button></div>
+        </form>
+        <div class="msg" id="pmsg" hidden></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- EDITOR -->
+<section id="editor" hidden>
+  <div class="ed-hd"><div class="in2">
+    <h2 id="ed-title">Nueva propiedad</h2>
+    <button class="btn b-line sm" type="button" id="ed-cancel">Cancelar</button>
+  </div></div>
+  <form class="ed" id="eform" novalidate>
+    <div class="sec">
+      <h3>Datos principales</h3>
+      <div class="stack">
+        <div class="seg" role="radiogroup" aria-label="Operación">
+          <label><input type="radio" name="op" value="Venta" checked><span>Venta</span></label>
+          <label><input type="radio" name="op" value="Renta"><span>Renta</span></label>
+        </div>
+        <label class="f">Título <input class="in" name="titulo" maxlength="140" placeholder="Ej. Departamento con terraza en Del Valle"></label>
+        <div class="g2">
+          <label class="f">Tipo de inmueble <input class="in" name="tipo" list="dl-tipo" maxlength="60" placeholder="Casa, Departamento…"></label>
+          <label class="f"><span id="precio-lbl">Precio (MXN)</span><input class="in" name="precio" inputmode="numeric" placeholder="Ej. 3500000"><span class="hint" id="precio-fmt"></span></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="consultar"> Mostrar "Precio a consultar" en lugar del precio</label>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Ubicación</h3>
+      <div class="g2">
+        <label class="f">Estado <input class="in" name="estado" list="dl-estado" maxlength="60" placeholder="Ciudad de México"></label>
+        <label class="f">Municipio o alcaldía <input class="in" name="municipio" list="dl-mun" maxlength="80" placeholder="Benito Juárez"></label>
+        <label class="f">Colonia <span class="o">(opcional)</span><input class="in" name="colonia" maxlength="80" placeholder="Del Valle"></label>
+        <label class="f">Referencia <span class="o">(opcional)</span><input class="in" name="referencia" maxlength="120" placeholder="Ej. cerca del metro Zapata"></label>
+      </div>
+      <p class="hint" style="margin-top:.8rem">Por seguridad, no pongas número exterior ni interior.</p>
+    </div>
+
+    <div class="sec">
+      <h3>Características <span class="o" style="text-transform:none;letter-spacing:0;color:var(--muted);font-weight:400">· deja vacío lo que no aplique</span></h3>
+      <div class="g4">
+        <label class="f">Recámaras<input class="in" name="rec" type="number" min="0" max="99" step="1"></label>
+        <label class="f">Baños<input class="in" name="banos" type="number" min="0" max="99" step="0.5"><span class="hint">2.5 = 2 y medio</span></label>
+        <label class="f">Estacionamientos<input class="in" name="est" type="number" min="0" max="99" step="1"></label>
+        <label class="f">Piso<input class="in" name="piso" maxlength="20" placeholder="Ej. 3.º"></label>
+        <label class="f">m² construcción<input class="in" name="m2" type="number" min="0" step="0.01"></label>
+        <label class="f">m² terreno<input class="in" name="terreno" type="number" min="0" step="0.01"></label>
+        <label class="f">Mantenimiento mensual<input class="in" name="mantenimiento" type="number" min="0" step="1"></label>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Descripción</h3>
+      <div class="stack">
+        <label class="f">Descripción<textarea class="in" name="descripcion" maxlength="2000" placeholder="Cuenta lo más atractivo de la propiedad."></textarea></label>
+        <label class="f">Amenidades <span class="o">(una por línea)</span><textarea class="in" name="amenidades" maxlength="1500" placeholder="Elevador&#10;Vigilancia 24 h&#10;Roof garden"></textarea></label>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h3>Fotos</h3>
+      <label class="drop" id="drop">
+        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <b>Agregar fotos</b>
+        <span>Elige varias a la vez. La primera es la portada; usa las flechas para cambiar el orden.</span>
+        <input type="file" id="files" accept="image/*" multiple hidden>
+      </label>
+      <div class="prog" id="prog" hidden></div>
+      <div class="photos" id="photos"></div>
+    </div>
+
+    <div class="sec">
+      <label class="chk"><input type="checkbox" name="publicada" checked> Mostrar esta propiedad en la página</label>
+    </div>
+  </form>
+  <div class="ed-ft"><div class="in2">
+    <div class="msg err" id="emsg" hidden></div>
+    <button class="btn b-navy" type="button" id="ed-save">Guardar propiedad</button>
+  </div></div>
+</section>
+
+<datalist id="dl-tipo"><option>Casa</option><option>Departamento</option><option>Local comercial</option><option>Oficina</option><option>Terreno</option><option>Bodega</option><option>Edificio</option></datalist>
+<datalist id="dl-estado"></datalist>
+<datalist id="dl-mun"></datalist>
+
+<script>
+(function(){
+const API='https://ijzedxdiibzqxdhuwfde.supabase.co/rest/v1/rpc/';
+const FN='https://ijzedxdiibzqxdhuwfde.supabase.co/functions/v1/fotos';
+const KEY='sb_publishable_QwBusElfsBx1-laAa0iUqg_2mMCw1x9';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>'$'+Number(n).toLocaleString('es-MX');
+const ESTADOS=['Aguascalientes','Baja California','Baja California Sur','Campeche','Chiapas','Chihuahua','Ciudad de México','Coahuila','Colima','Durango','Estado de México','Guanajuato','Guerrero','Hidalgo','Jalisco','Michoacán','Morelos','Nayarit','Nuevo León','Oaxaca','Puebla','Querétaro','Quintana Roo','San Luis Potosí','Sinaloa','Sonora','Tabasco','Tamaulipas','Tlaxcala','Veracruz','Yucatán','Zacatecas'];
+$('dl-estado').innerHTML=ESTADOS.map(e=>`<option>${e}</option>`).join('');
+
+let H=sessionStorage.getItem('qc_h')||'';
+let DATA={props:[],zonas:''};
+
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('qc:'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function rpc(fn,args){
+  const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  if(!r.ok)throw new Error('http');
+  const d=await r.json();
+  if(d&&(d.error==='auth'||d.error==='locked')&&fn!=='admin_login'){salir(d.error==='locked'?'Demasiados intentos. Espera 15 minutos.':'Tu sesión terminó. Vuelve a entrar.');throw new Error('auth')}
+  return d;
+}
+async function fotos(body){
+  const r=await fetch(FN,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({hash:H,...body})});
+  const d=await r.json().catch(()=>({error:'red'}));
+  if(r.status===401){salir('Tu sesión terminó. Vuelve a entrar.');throw new Error('auth')}
+  if(!r.ok||d.error)throw new Error(d.error||'red');
+  return d;
+}
+function show(el,txt,ok){el.hidden=!txt;el.textContent=txt||'';el.className='msg '+(ok?'ok':'err')}
+
+/* ---------- sesión ---------- */
+function salir(msg){H='';sessionStorage.removeItem('qc_h');$('app').hidden=true;$('editor').hidden=true;ED=null;subiendo=false;document.body.style.overflow='';$('login').hidden=false;show($('lerr'),msg||'');$('lpass').value='';}
+$('logout').onclick=()=>salir();
+$('lform').onsubmit=async e=>{
+  e.preventDefault();$('lbtn').disabled=true;show($('lerr'),'');
+  try{
+    const h=await sha($('lpass').value);
+    const d=await rpc('admin_login',{p_hash:h});
+    if(d.ok){H=h;sessionStorage.setItem('qc_h',h);await entrar()}
+    else show($('lerr'),d.error==='locked'?'Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.':'Contraseña incorrecta.');
+  }catch(err){show($('lerr'),'No se pudo conectar. Revisa tu internet e inténtalo de nuevo.')}
+  $('lbtn').disabled=false;
+};
+async function entrar(){
+  await cargar();
+  $('login').hidden=true;$('app').hidden=false;
+}
+async function cargar(){
+  const d=await rpc('admin_data',{p_hash:H});
+  DATA={props:d.props||[],zonas:d.zonas||''};
+  $('zonas-in').value=DATA.zonas;
+  pintar();
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  ['t-props','t-ajustes'].forEach(id=>$(id).hidden=id!==b.dataset.tab);
+});
+
+/* ---------- lista ---------- */
+const zonaTxt=x=>[...new Set([x.colonia,x.municipio,x.estado])].filter(Boolean).join(', ');
+const portada=x=>{const f=(x.fotos||[])[0]||{};return f.thumb||f.src||'assets/logo.png'};
+function pintar(){
+  const P=DATA.props;
+  const pub=P.filter(p=>p.publicada).length;
+  $('pcount').textContent=P.length?`${pub} publicada${pub===1?'':'s'} · ${P.length-pub} oculta${P.length-pub===1?'':'s'}`:'';
+  $('list').innerHTML=P.length?P.map(x=>`
+    <div class="row ${x.publicada?'':'off'}">
+      <div class="th"><img src="${esc(portada(x))}" alt="" loading="lazy"></div>
+      <div>
+        <b>${esc(x.titulo)}</b>
+        <div class="meta"><span class="badge ${x.publicada?'pub':'hid'}">${x.publicada?'Publicada':'Oculta'}</span><span class="badge op">${esc(x.op)}</span>${esc(zonaTxt(x))} · ${x.precio==null?'Precio a consultar':fmt(x.precio)+(x.op==='Renta'?' / mes':'')}</div>
+      </div>
+      <div class="acts">
+        <button class="btn b-line sm" type="button" data-a="edit" data-id="${esc(x.id)}">Editar</button>
+        <button class="btn b-line sm" type="button" data-a="pub" data-id="${esc(x.id)}">${x.publicada?'Ocultar':'Publicar'}</button>
+        <button class="btn b-red sm" type="button" data-a="del" data-id="${esc(x.id)}">Eliminar</button>
+      </div>
+    </div>`).join(''):'<div class="empty">Todavía no tienes propiedades. Agrega la primera con el botón "Nueva propiedad".</div>';
+  const muns=[...new Set(P.map(p=>p.municipio).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+  $('dl-mun').innerHTML=muns.map(m=>`<option>${esc(m)}</option>`).join('');
+  const tipos=[...new Set(['Casa','Departamento','Local comercial','Oficina','Terreno','Bodega','Edificio',...P.map(p=>p.tipo)])];
+  $('dl-tipo').innerHTML=tipos.map(t=>`<option>${esc(t)}</option>`).join('');
+}
+$('list').onclick=async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const x=DATA.props.find(p=>p.id===b.dataset.id);if(!x)return;
+  if(b.dataset.a==='edit')return abrir(x);
+  b.disabled=true;
+  try{
+    if(b.dataset.a==='pub'){
+      await rpc('admin_publish',{p_hash:H,p_id:x.id,p_publicada:!x.publicada});
+    }else if(b.dataset.a==='del'){
+      if(!confirm(`¿Eliminar "${x.titulo}"? Se borrarán también sus fotos. Esta acción no se puede deshacer.\n\nSi solo quieres quitarla de la página por un tiempo, usa "Ocultar".`)){b.disabled=false;return}
+      const d=await rpc('admin_delete',{p_hash:H,p_id:x.id});
+      const srcs=(d.fotos||[]).map(f=>f.src);
+      if(srcs.length)fotos({action:'delete',srcs}).catch(()=>{});
+    }
+    await cargar();
+  }catch(err){if(err.message!=='auth'){alert('No se pudo completar. Revisa tu internet e inténtalo de nuevo.');b.disabled=false}}
+};
+$('nueva').onclick=()=>abrir(null);
+
+/* ---------- editor ---------- */
+const F=$('eform');
+let ED=null; // {id, fotos:[{src,thumb}], added:Set, removed:[] , dirty}
+function abrir(x){
+  F.reset();show($('emsg'),'');$('prog').hidden=true;
+  ED={id:x?x.id:null,fotos:x?JSON.parse(JSON.stringify(x.fotos||[])):[],added:new Set(),removed:[],dirty:false};
+  $('ed-title').textContent=x?'Editar propiedad':'Nueva propiedad';
+  if(x){
+    F.op.value=x.op;
+    for(const k of ['titulo','tipo','estado','municipio','colonia','referencia','piso','descripcion'])F[k].value=x[k]||'';
+    for(const k of ['rec','banos','est','m2','terreno','mantenimiento'])F[k].value=x[k]??'';
+    F.precio.value=x.precio??'';$('consultar').checked=x.precio==null;
+    F.amenidades.value=(x.amenidades||[]).join('\n');
+    F.publicada.checked=!!x.publicada;
+  }
+  precioUI();pintarFotos();
+  $('editor').hidden=false;document.body.style.overflow='hidden';$('editor').scrollTop=0;
+}
+function cerrarEditor(){$('editor').hidden=true;document.body.style.overflow='';ED=null}
+$('ed-cancel').onclick=()=>{
+  if(!ED)return;
+  if((ED.dirty||ED.added.size)&&!confirm('¿Salir sin guardar? Se perderán los cambios.'))return;
+  const nuevas=[...ED.added];
+  if(nuevas.length)fotos({action:'delete',srcs:nuevas}).catch(()=>{});
+  cerrarEditor();
+};
+F.addEventListener('input',()=>{if(ED)ED.dirty=true});
+addEventListener('beforeunload',e=>{if(ED&&(ED.dirty||ED.added.size)){e.preventDefault();e.returnValue=''}});
+
+function limpiaNum(v){return String(v||'').replace(/[^\d.]/g,'')}
+function precioUI(){
+  const renta=F.op.value==='Renta',c=$('consultar').checked;
+  $('precio-lbl').textContent=renta?'Renta mensual (MXN)':'Precio (MXN)';
+  F.precio.disabled=c;
+  const n=Number(limpiaNum(F.precio.value));
+  $('precio-fmt').textContent=!c&&n>0?fmt(n)+(renta?' al mes':''):'';
+}
+F.precio.addEventListener('input',precioUI);$('consultar').onchange=precioUI;
+F.querySelectorAll('input[name=op]').forEach(r=>r.onchange=precioUI);
+
+/* fotos */
+const ICO={l:'<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+function pintarFotos(){
+  const n=ED.fotos.length;
+  $('photos').innerHTML=ED.fotos.map((f,i)=>`<div class="ph"><img src="${esc(f.thumb||f.src)}" alt="Foto ${i+1}">${i===0?'<span class="cv">Portada</span>':''}
+    <div class="pa"><div><button type="button" data-m="-1" data-i="${i}" aria-label="Mover a la izquierda" ${i===0?'disabled':''}>${ICO.l}</button><button type="button" data-m="1" data-i="${i}" aria-label="Mover a la derecha" ${i===n-1?'disabled':''}>${ICO.r}</button></div>
+    <button type="button" class="x" data-x="${i}" aria-label="Quitar foto">${ICO.x}</button></div></div>`).join('');
+}
+$('photos').onclick=e=>{
+  const b=e.target.closest('button');if(!b||!ED)return;
+  if(b.dataset.m){const i=+b.dataset.i,j=i+ +b.dataset.m;[ED.fotos[i],ED.fotos[j]]=[ED.fotos[j],ED.fotos[i]];ED.dirty=true;pintarFotos();return}
+  if(b.dataset.x){
+    const i=+b.dataset.x,f=ED.fotos[i];
+    ED.fotos.splice(i,1);ED.dirty=true;
+    if(ED.added.has(f.src)){ED.added.delete(f.src);fotos({action:'delete',srcs:[f.src]}).catch(()=>{})}
+    else ED.removed.push(f.src);
+    pintarFotos();
+  }
+};
+async function procesar(file){
+  let img;
+  try{img=await createImageBitmap(file,{imageOrientation:'from-image'})}
+  catch(e){img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+  const w0=img.width,h0=img.height;
+  const mk=(max,q)=>{const sc=Math.min(1,max/Math.max(w0,h0));const c=document.createElement('canvas');c.width=Math.round(w0*sc);c.height=Math.round(h0*sc);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q).split(',')[1]};
+  return {full:mk(1600,.8),thumb:mk(700,.75)};
+}
+let subiendo=false;
+async function subir(files){
+  files=[...files].filter(f=>f.type.startsWith('image/')||/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  if(!files.length||!ED)return;
+  if(ED.fotos.length+files.length>40){show($('emsg'),'Máximo 40 fotos por propiedad.');return}
+  subiendo=true;$('ed-save').disabled=true;show($('emsg'),'');
+  let fallas=0;
+  for(let i=0;i<files.length;i++){
+    $('prog').hidden=false;$('prog').textContent=`Subiendo foto ${i+1} de ${files.length}…`;
+    try{
+      const {full,thumb}=await procesar(files[i]);
+      const d=await fotos({action:'upload',full,thumb});
+      if(!ED)return;
+      ED.fotos.push({src:d.src,thumb:d.thumb});ED.added.add(d.src);ED.dirty=true;pintarFotos();
+    }catch(err){if(err.message==='auth')return;fallas++}
+  }
+  subiendo=false;$('ed-save').disabled=false;$('prog').hidden=true;
+  if(fallas)show($('emsg'),`${fallas} foto${fallas>1?'s':''} no se pudo subir. Intenta con formato JPG o revisa tu internet.`);
+}
+$('files').onchange=e=>{subir(e.target.files);e.target.value=''};
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>subir(e.dataTransfer.files));
+
+/* guardar */
+$('ed-save').onclick=async()=>{
+  if(!ED||subiendo)return;
+  const v=k=>F[k].value.trim();
+  const consultar=$('consultar').checked,precio=limpiaNum(F.precio.value);
+  const falta=[];
+  if(v('titulo').length<3)falta.push('título');
+  if(!v('tipo'))falta.push('tipo de inmueble');
+  if(!consultar&&!(Number(precio)>0))falta.push('precio');
+  if(!v('estado'))falta.push('estado');
+  if(!v('municipio'))falta.push('municipio o alcaldía');
+  if(!ED.fotos.length)falta.push('al menos una foto');
+  if(falta.length){show($('emsg'),'Falta: '+falta.join(', ')+'.');return}
+  const p={id:ED.id,op:F.op.value,titulo:v('titulo'),tipo:v('tipo'),estado:v('estado'),municipio:v('municipio'),colonia:v('colonia'),referencia:v('referencia'),
+    precio:consultar?'':precio,rec:v('rec'),banos:v('banos'),est:v('est'),m2:v('m2'),terreno:v('terreno'),piso:v('piso'),mantenimiento:v('mantenimiento'),
+    descripcion:F.descripcion.value.trim(),amenidades:F.amenidades.value.split('\n').map(s=>s.trim()).filter(Boolean),
+    fotos:ED.fotos,publicada:F.publicada.checked};
+  $('ed-save').disabled=true;show($('emsg'),'');
+  try{
+    const d=await rpc('admin_save',{p_hash:H,p});
+    if(!d.ok){show($('emsg'),'No se pudo guardar. Revisa los datos e inténtalo de nuevo.');$('ed-save').disabled=false;return}
+    if(ED.removed.length)fotos({action:'delete',srcs:ED.removed}).catch(()=>{});
+    cerrarEditor();await cargar();
+  }catch(err){if(err.message!=='auth')show($('emsg'),'No se pudo guardar. Revisa que los números no tengan letras y vuelve a intentar.')}
+  $('ed-save').disabled=false;
+};
+
+/* ---------- ajustes ---------- */
+$('zform').onsubmit=async e=>{
+  e.preventDefault();
+  try{const d=await rpc('admin_save_zonas',{p_hash:H,p_zonas:$('zonas-in').value});show($('zmsg'),d.ok?'Guardado. Ya aparece en tu página.':'Escribe entre 2 y 120 caracteres.',d.ok)}
+  catch(err){if(err.message!=='auth')show($('zmsg'),'No se pudo guardar.')}
+};
+$('pform').onsubmit=async e=>{
+  e.preventDefault();
+  if($('p1').value.length<8)return show($('pmsg'),'Usa al menos 8 caracteres.');
+  if($('p1').value!==$('p2').value)return show($('pmsg'),'Las contraseñas no coinciden.');
+  try{
+    const nh=await sha($('p1').value);
+    const d=await rpc('admin_change_password',{p_hash:H,p_new:nh});
+    if(d.ok){H=nh;sessionStorage.setItem('qc_h',nh);$('pform').reset();show($('pmsg'),'Contraseña actualizada.',true)}
+    else show($('pmsg'),'No se pudo cambiar.');
+  }catch(err){if(err.message!=='auth')show($('pmsg'),'No se pudo cambiar.')}
+};
+
+/* ---------- inicio ---------- */
+if(H)entrar().catch(()=>salir());else salir();
+})();
+</script>
+</body>
+</html>

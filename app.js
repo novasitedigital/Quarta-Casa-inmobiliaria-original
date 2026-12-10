@@ -2,10 +2,15 @@
 const WA='525666331632';
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const $=id=>document.getElementById(id);
-const P=(window.PROPIEDADES||[]).slice();
+const API='https://ijzedxdiibzqxdhuwfde.supabase.co/rest/v1/rpc/',KEY='sb_publishable_QwBusElfsBx1-laAa0iUqg_2mMCw1x9';
+let P=[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>'$'+n.toLocaleString('es-MX');
-const zona=x=>[...new Set([x.colonia,x.municipio,x.estado==='Ciudad de México'?'CDMX':x.estado].filter(Boolean))].join(', ');
-const foto=(x,i)=>`img/${x.id}/${String(i).padStart(2,'0')}.jpg`;
+const zonaTxt=x=>[...new Set([x.colonia,x.municipio,x.estado==='Ciudad de México'?'CDMX':x.estado].filter(Boolean))].join(', ');
+const zona=x=>esc(zonaTxt(x));
+const nf=x=>(x.fotos||[]).length;
+const foto=(x,i)=>esc((x.fotos[i-1]||{}).src||'');
+const portada=x=>{const f=(x.fotos||[])[0]||{};return esc(f.thumb||f.src||'assets/logo.png')};
 const num=n=>String(n).replace('.5',' ½');
 const precioTxt=x=>x.precio==null?'<span class="price q">Precio a consultar</span>':`<div class="price">${fmt(x.precio)} <small>${x.op==='Renta'?'/ mes':'MXN'}</small></div>`;
 
@@ -25,7 +30,7 @@ const RANGOS={
   Renta:[['','Cualquier precio'],['0-20000','Hasta $20,000'],['20000-50000','$20,000 a $50,000'],['50000-','Más de $50,000']],
   '':[['','Cualquier precio']]
 };
-function opts(sel,list,first,val){sel.innerHTML=`<option value="">${first}</option>`+list.map(v=>`<option${v===val?' selected':''}>${v}</option>`).join('');}
+function opts(sel,list,first,val){sel.innerHTML=`<option value="">${first}</option>`+list.map(v=>`<option${v===val?' selected':''}>${esc(v)}</option>`).join('');}
 function fillSelects(){
   opts($('f-tipo'),uniq(P.map(x=>x.tipo)),'Todos',F.tipo);
   opts($('f-estado'),uniq(P.map(x=>x.estado)),'Todos',F.estado);
@@ -51,10 +56,10 @@ function filtrar(){
 }
 function card(x){
   const ft=[x.rec?`<span>${I.bed}${x.rec} rec.</span>`:'',x.banos?`<span>${I.bath}${num(x.banos)} ${x.banos===1?'baño':'baños'}</span>`:'',x.m2?`<span>${I.m2}${x.m2} m²</span>`:'',x.est?`<span>${I.car}${x.est}</span>`:''].join('');
-  return `<article class="card" data-id="${x.id}" tabindex="0" aria-label="Ver ${x.titulo}">
-  <div class="ci"><img src="img/${x.id}/thumb.jpg" alt="${x.titulo}" loading="lazy"><span class="t ${x.op==='Renta'?'r':''}">En ${x.op.toLowerCase()}</span><span class="tp">${x.tipo}</span><span class="np">${I.cam}${x.fotos}</span></div>
+  return `<article class="card" data-id="${esc(x.id)}" tabindex="0" aria-label="Ver ${esc(x.titulo)}">
+  <div class="ci"><img src="${portada(x)}" alt="${esc(x.titulo)}" loading="lazy"><span class="t ${x.op==='Renta'?'r':''}">En ${x.op.toLowerCase()}</span><span class="tp">${esc(x.tipo)}</span><span class="np">${I.cam}${nf(x)}</span></div>
   <div class="cb">
-    <h3>${x.titulo}</h3>
+    <h3>${esc(x.titulo)}</h3>
     <div class="zona">${I.pin}${zona(x)}</div>
     <div class="ft">${ft}</div>
     <div class="cf">${precioTxt(x)}<span class="arrow" aria-hidden="true">${I.arr}</span></div>
@@ -85,29 +90,30 @@ $('search').addEventListener('submit',e=>{
 /* ---------- detalle ---------- */
 let cur=null,idx=1;
 function showFoto(i){
-  idx=(i-1+cur.fotos)%cur.fotos+1;
-  $('g-img').src=foto(cur,idx);$('g-img').alt=`${cur.titulo} · foto ${idx}`;
-  $('g-count').textContent=`${idx} / ${cur.fotos}`;
+  const n=nf(cur);if(!n){$('g-img').src='assets/logo.png';$('g-count').textContent='';return}
+  idx=(i-1+n)%n+1;
+  $('g-img').src=(cur.fotos[idx-1]||{}).src||'';$('g-img').alt=`${cur.titulo} · foto ${idx}`;
+  $('g-count').textContent=`${idx} / ${n}`;
   document.querySelectorAll('#g-thumbs button').forEach((b,k)=>{b.classList.toggle('on',k+1===idx);if(k+1===idx)b.scrollIntoView({block:'nearest',inline:'center'})});
 }
 function abrir(id,push=true){
   const x=P.find(p=>p.id===id);if(!x)return;cur=x;
-  $('g-thumbs').innerHTML=Array.from({length:x.fotos},(_,k)=>`<button data-i="${k+1}" aria-label="Foto ${k+1}"><img src="${foto(x,k+1)}" loading="lazy" alt=""></button>`).join('');
+  $('g-thumbs').innerHTML=Array.from({length:nf(x)},(_,k)=>`<button data-i="${k+1}" aria-label="Foto ${k+1}"><img src="${foto(x,k+1)}" loading="lazy" alt=""></button>`).join('');
   $('g-thumbs').querySelectorAll('button').forEach(b=>b.onclick=()=>showFoto(+b.dataset.i));
-  const sp=[x.rec&&[x.rec,'Recámaras'],x.banos&&[num(x.banos),'Baños'],x.est&&[x.est,'Estacionamientos'],x.m2&&[x.m2+' m²','Construcción'],x.terreno&&[x.terreno+' m²','Terreno'],x.piso&&[x.piso,'Piso'],x.mantenimiento&&[fmt(x.mantenimiento),'Mantenimiento']].filter(Boolean);
+  const sp=[x.rec&&[x.rec,'Recámaras'],x.banos&&[num(x.banos),'Baños'],x.est&&[x.est,'Estacionamientos'],x.m2&&[x.m2+' m²','Construcción'],x.terreno&&[x.terreno+' m²','Terreno'],x.piso&&[esc(x.piso),'Piso'],x.mantenimiento&&[fmt(x.mantenimiento),'Mantenimiento']].filter(Boolean);
   const url=location.href.split('#')[0]+'#p/'+x.id;
-  const msg=`Hola, me interesa la propiedad "${x.titulo}" (${zona(x)}). ¿Me puede dar más información?\n${url}`;
+  const msg=`Hola, me interesa la propiedad "${x.titulo}" (${zonaTxt(x)}). ¿Me puede dar más información?\n${url}`;
   $('m-body').innerHTML=`
-    <div class="tags"><span class="op ${x.op==='Renta'?'r':''}">En ${x.op.toLowerCase()}</span><span>${x.tipo}</span></div>
-    <h3 id="m-title">${x.titulo}</h3>
-    <div class="zona">${I.pin}${zona(x)}${x.referencia?' · '+x.referencia:''}</div>
+    <div class="tags"><span class="op ${x.op==='Renta'?'r':''}">En ${x.op.toLowerCase()}</span><span>${esc(x.tipo)}</span></div>
+    <h3 id="m-title">${esc(x.titulo)}</h3>
+    <div class="zona">${I.pin}${zona(x)}${x.referencia?' · '+esc(x.referencia):''}</div>
     <div class="mp">${x.precio==null?'Precio a consultar':fmt(x.precio)+` <small>${x.op==='Renta'?'MXN / mes':'MXN'}</small>`}</div>
     <div class="specs">${sp.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
-    <p>${x.descripcion}</p>
-    ${x.amenidades&&x.amenidades.length?`<div class="amen">${x.amenidades.map(a=>`<span>${a}</span>`).join('')}</div>`:''}
+    ${x.descripcion?`<p>${esc(x.descripcion).replace(/\n/g,'<br>')}</p>`:''}
+    ${x.amenidades&&x.amenidades.length?`<div class="amen">${x.amenidades.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}
     <div class="mact">
       <a class="pill p-wa" href="${wa(msg)}" target="_blank" rel="noopener">Me interesa</a>
-      <a class="pill p-line" href="${wa(`Hola, me gustaría agendar una visita a la propiedad "${x.titulo}" (${zona(x)}).\n${url}`)}" target="_blank" rel="noopener">Agendar visita</a>
+      <a class="pill p-line" href="${wa(`Hola, me gustaría agendar una visita a la propiedad "${x.titulo}" (${zonaTxt(x)}).\n${url}`)}" target="_blank" rel="noopener">Agendar visita</a>
       <button class="pill p-line" type="button" id="m-share">Compartir</button>
     </div>`;
   $('m-share').onclick=async()=>{
@@ -134,7 +140,17 @@ gm.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0
 function fromHash(){const m=location.hash.match(/^#p\/(.+)$/);if(m)abrir(decodeURIComponent(m[1]),false);else cerrar(false)}
 addEventListener('popstate',fromHash);
 
-render();fromHash();
+$('grid').innerHTML='<p class="loading">Cargando propiedades…</p>';$('f-count').textContent='';$('f-clear').hidden=true;
+fetch(API+'public_catalog',{headers:{apikey:KEY}}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  P=Array.isArray(d.props)?d.props:[];
+  if(d.zonas&&$('zonas'))$('zonas').textContent=d.zonas;
+  render();fromHash();
+}).catch(()=>{
+  $('grid').innerHTML='';$('empty').hidden=false;
+  $('empty').querySelector('b').textContent='No pudimos cargar las propiedades.';
+  $('empty').querySelector('p').textContent='Intenta de nuevo en unos minutos o escríbenos y te compartimos el catálogo.';
+  $('empty-wa').href=wa('Hola, me gustaría ver las propiedades que tienen disponibles.');
+});
 
 /* ---------- general ---------- */
 const h=$('hdr'),mn=$('mnav');
