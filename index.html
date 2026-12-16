@@ -267,6 +267,24 @@ footer{padding:70px 0 30px;background:var(--tint);margin-top:40px}
 .p-wa{background:#25D366;color:#fff}.p-wa:hover{background:#1fb457}
 .p-line{border-color:var(--line);color:var(--navy)}.p-line:hover{background:var(--tint)}
 body.lock{overflow:hidden}
+/* TIENDA */
+.shop-h{text-align:center;max-width:640px;margin:0 auto 34px}
+.shop-h .sub{margin:0 auto}
+.shop{display:grid;gap:24px}
+.prod{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center;border:1px solid var(--line);border-radius:30px;padding:36px;max-width:920px;margin:0 auto;width:100%}
+.prod-img{border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(11,34,70,.18);aspect-ratio:640/828;background:var(--tint)}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .tagp{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.prod h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.15;color:var(--navy);margin:.5rem 0 .7rem}
+.prod p{color:var(--muted)}
+.prod ul{list-style:none;margin:1.1rem 0 1.4rem;display:grid;gap:.55rem}
+.prod li{display:flex;gap:.7rem;align-items:flex-start;color:var(--navy)}
+.prod li svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2;flex-shrink:0;margin-top:.2rem}
+.prod-buy{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.prod-price{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--navy)}
+.prod .soon{background:var(--tint);color:var(--muted);cursor:default}
+.shop-more{text-align:center;color:var(--muted);font-size:.9rem;margin-top:22px}
+@media(max-width:760px){.prod{grid-template-columns:1fr;padding:24px;gap:24px}.prod-img{max-width:240px;margin:0 auto}}
 @media(max-width:1000px){.res{grid-template-columns:1fr;padding:36px}.mbox{grid-template-columns:1fr}.mbody{padding:10px 22px 26px}}
 @media(max-width:640px){
   .filters{padding:10px}.seg{width:100%}.seg button{flex:1}.fsel{min-width:calc(50% - 5px)}
@@ -285,7 +303,7 @@ body.lock{overflow:hidden}
       <li><a href="#inicio" class="on">Inicio</a></li>
       <li><a href="#propiedades">Propiedades</a></li>
       <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#tienda">Tienda</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
@@ -294,7 +312,7 @@ body.lock{overflow:hidden}
     <button class="burger" id="burger" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <nav class="mnav" id="mnav">
-    <a href="#inicio">Inicio</a><a href="#propiedades">Propiedades</a><a href="#servicios">Servicios</a><a href="#recursos">Recursos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+    <a href="#inicio">Inicio</a><a href="#propiedades">Propiedades</a><a href="#servicios">Servicios</a><a href="#tienda">Tienda</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
   </nav>
 </header>
 
@@ -399,22 +417,16 @@ body.lock{overflow:hidden}
   </div>
 </section>
 
-<!-- RECURSOS -->
-<section id="recursos" style="padding-bottom:20px">
+<!-- TIENDA -->
+<section id="tienda" style="padding-bottom:20px">
   <div class="wrap">
-    <div class="res rv">
-      <div>
-        <span class="chip">Próximamente</span>
-        <h2 class="h2">Guías, cursos y <em>formatos</em></h2>
-        <p class="sub">Material práctico para vender, comprar o rentar por tu cuenta: guía para vendedores, listas de verificación y formatos de contrato.</p>
-      </div>
-      <div class="res-list">
-        <div><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg><b>Guía para vendedores</b></div>
-        <div><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5zM1 5h15v14H1z"/></svg><b>Cursos en línea</b></div>
-        <div><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><b>Contratos y formatos</b></div>
-        <a class="pill p-navy" href="https://wa.me/525666331632?text=Hola%2C%20me%20interesa%20saber%20cu%C3%A1ndo%20estar%C3%A1n%20disponibles%20las%20gu%C3%ADas%20y%20formatos." target="_blank" rel="noopener">Avísame cuando estén listos</a>
-      </div>
+    <div class="shop-h rv">
+      <span class="chip">Tienda</span>
+      <h2 class="h2">Guías y <em>formatos</em></h2>
+      <p class="sub">Material práctico para vender tu propiedad por tu cuenta, con estrategia y sin intermediarios.</p>
     </div>
+    <div class="shop" id="shopGrid"></div>
+    <p class="shop-more rv">Próximamente más guías y cursos en línea.</p>
   </div>
 </section>
 
@@ -514,5 +526,36 @@ body.lock{overflow:hidden}
 </a>
 
 <script src="app.js"></script>
+<script>
+/* TIENDA: para activar la compra, pegar el link de pago de Hotmart en "link" y el precio en "precio" */
+const TIENDA=[
+  {
+    titulo:'Vende tu propiedad con estrategia, sin intermediarios',
+    tipo:'Guía práctica para propietarios',
+    desc:'Aprende a vender tu propiedad por tu cuenta, paso a paso y con estrategia.',
+    incluye:['Guía completa en PDF','Formatos de la Carpeta del vendedor','Acceso inmediato después de tu compra'],
+    img:'assets/guia-portada.jpg',
+    precio:'',
+    link:''
+  }
+];
+(function(){
+  const g=document.getElementById('shopGrid');if(!g)return;
+  const ck='<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  g.innerHTML=TIENDA.map(p=>{
+    const ok=/^https:\/\//.test(p.link);
+    const btn=ok
+      ?'<a class="pill p-navy" href="'+esc(p.link)+'" target="_blank" rel="noopener">Comprar ahora</a>'
+      :'<span class="pill soon">Disponible muy pronto</span>';
+    return '<article class="prod">'
+      +'<div class="prod-img"><img src="'+esc(p.img)+'" alt="'+esc(p.titulo)+'" loading="lazy"></div>'
+      +'<div><span class="tagp">'+esc(p.tipo)+'</span><h3>'+esc(p.titulo)+'</h3><p>'+esc(p.desc)+'</p>'
+      +'<ul>'+p.incluye.map(i=>'<li>'+ck+'<span>'+esc(i)+'</span></li>').join('')+'</ul>'
+      +'<div class="prod-buy">'+(ok&&p.precio?'<span class="prod-price">'+esc(p.precio)+'</span>':'')+btn+'</div></div>'
+      +'</article>';
+  }).join('');
+})();
+</script>
 </body>
 </html>
